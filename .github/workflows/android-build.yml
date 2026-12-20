@@ -1,8 +1,6 @@
 name: Build PSYKHUSHKA Android APK
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
 jobs:
   build-android:
     name: Unity Android build
@@ -13,7 +11,7 @@ jobs:
       - name: Build APK
         uses: game-ci/unity-builder@v4
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_LICENSE: \${{ secrets.UNITY_LICENSE }}
         with:
           targetPlatform: Android
           unityVersion: 6000.0.32f1
